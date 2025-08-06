@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f8f9fb] flex min-h-screen flex-col justify-center items-center font-sans">
+
+<div class="login-container bg-white rounded-3xl shadow-md p-9 max-w-[350px] w-full text-center">
+    <div class="logo bg-blue-400 rounded-3xl w-14 h-14 mx-auto mb-4 flex items-center justify-center">
+        <svg viewBox="0 0 48 48" class="w-8 h-8 fill-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="16" width="32" height="20" rx="3" stroke="white" stroke-width="3" fill="none" />
+            <rect x="14" y="26" width="20" height="10" rx="2" stroke="white" stroke-width="2" fill="none" />
+        </svg>
+    </div>
+    <h2 class="m-0 text-2xl font-semibold">InventorySystem</h2>
+    <div class="subtitle text-gray-500 text-base mb-5">Sign in to your account</div>
+
+    <form th:action="@{/login}" method="post" class="w-full">
+        <div class="form-group text-left mb-3">
+            <label for="email" class="block mb-1 text-base font-medium">Email</label>
+            <input th:value="${email}" type="email" id="email" name="email"
+                   placeholder="admin@inventorypro.com"
+                   required
+                   class="w-full px-3 py-2 text-base rounded-md border border-gray-300 bg-[#fafbfc] outline-none transition-colors focus:border-2 focus:border-blue-400" />
+        </div>
+
+        <div class="form-group text-left mb-4">
+            <label for="password" class="block mb-1 text-base font-medium">Password</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Enter your password"
+                   required
+                   class="w-full px-3 py-2 text-base rounded-md border border-gray-300 bg-[#fafbfc] outline-none transition-colors focus:border-2 focus:border-blue-4
+                   00" />
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+        <div th:if="${loginSuccess != null}"
+             class="text-green-600 font-semibold mb-4"
+             role="alert">
+            <p th:text="${loginSuccess}"></p>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div th:if="${error != null}"
+             class="text-red-600 font-semibold mb-4"
+             role="alert">
+            <p th:text="${error}"></p>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-blue-400 hover:bg-blue-300 text-white rounded-md py-3 font-semibold text-lg transition-colors">
+            Sign In
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

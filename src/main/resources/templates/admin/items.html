@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}" lang="">
+<head>
+    <title layout:fragment="title">Items Management - InventoryPro</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h2 class="text-2xl font-bold text-black-800">Items Management</h2>
+            <p class="text-sm text-gray-500">Manage your inventory items</p>
+        </div>
+        <a href="#"
+           onclick="document.getElementById('addItemModal').classList.remove('hidden'); return false;"
+           class="inline-flex items-center bg-blue-400 text-white font-semibold px-4 py-2 rounded-lg shadow hover:bg-blue-300 text-sm"
+           aria-label="Add new item">
+            <i class="fas fa-plus mr-2"></i> Add Item
+        </a>
+    </div>
+
+    <!-- Search bar -->
+    <div class="mb-4">
+        <input type="text" placeholder="Search items by name, SKU, or category..."
+               class="w-full max-w-md px-4 py-2 border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 text-gray-700 text-sm shadow-sm"
+               aria-label="Search items"/>
+    </div>
+
+    <!-- Card with Table -->
+    <div class="bg-white rounded-xl shadow p-0 overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-100">
+            <thead>
+            <tr class="bg-gray-50 text-gray-600 font-semibold text-sm">
+                <th class="py-3 px-4 text-left">Item</th>
+                <th class="py-3 px-4 text-left">SKU</th>
+                <th class="py-3 px-4 text-left">Category</th>
+                <th class="py-3 px-4 text-center">Quantity</th>
+                <th class="py-3 px-4 text-center">Status</th>
+                <th class="py-3 px-4 text-center">Actions</th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-100 text-sm">
+            <tr th:each="item : ${items}">
+                <td class="px-4 py-3 flex items-center gap-2">
+            <span class="w-8 h-8 flex items-center justify-center bg-blue-100 text-blue-600 rounded-lg">
+                <i class="fas fa-box"></i>
+            </span>
+                    <span class="font-medium text-gray-800" th:text="${item.name}">Item Name</span>
+                </td>
+                <td class="px-4 py-3" th:text="${item.itemId}">SKU</td> <!-- Replace with SKU if available -->
+                <td class="px-4 py-3" th:text="${item.category.name}">Category</td>
+                <td class="px-4 py-3 text-center text-blue-700 font-bold" th:text="${item.quantity + ' ' + item.unit}">Quantity Unit</td>
+                <td class="px-4 py-3 text-center" th:text="${item.active ? 'In Stock' : 'Out of Stock'}">Status</td>
+                <td class="px-4 py-3 text-center space-x-2">
+                    <a href="#" class="text-blue-500 hover:text-blue-700" title="Edit" aria-label="Edit item"><i class="fas fa-edit"></i></a>
+                    <a href="#" class="text-red-500 hover:text-red-700" title="Delete" aria-label="Delete item"><i class="fas fa-trash-alt"></i></a>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+    <!-- Modal backdrop + dialog -->
+    <div id="addItemModal"
+         class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden"
+         role="dialog" aria-modal="true" aria-labelledby="addItemModalTitle">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8 relative">
+            <!-- Close Button -->
+            <button type="button" onclick="document.getElementById('addItemModal').classList.add('hidden')"
+                    class="absolute top-4 right-4 text-gray-400 hover:text-blue-600 text-2xl font-bold focus:outline-none"
+                    title="Close"
+                    aria-label="Close add item modal">&times;</button>
+
+            <!-- Modal Title -->
+            <h3 id="addItemModalTitle" class="text-xl font-semibold text-blue-700 mb-4 text-center">
+                Add New Item
+            </h3>
+
+            <!-- Add Item Form -->
+            <form th:action="@{/admin/items}" th:object="${itemForm}" method="post">
+                <div class="grid grid-cols-1 gap-4">
+
+                    <!-- Item Name -->
+                    <div>
+                        <label for="name" class="block text-gray-700 font-medium mb-1">Item Name</label>
+                        <input id="name" type="text" th:field="*{name}" required
+                               class="w-full rounded-lg border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"/>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label for="category" class="block text-gray-700 font-medium mb-1">Category</label>
+                        <select id="category" name="category" required
+                                class="w-full rounded-lg border border-gray-200 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100">
+                            <option value="" disabled>Select category</option>
+                            <option th:each="cat : ${categories}" th:value="${cat.categoryId}" th:text="${cat.name}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Quantity + Unit -->
+                    <div class="flex gap-2">
+                        <div class="flex-1">
+                            <label for="quantity" class="block text-gray-700 font-medium mb-1">Quantity</label>
+                            <input id="quantity" type="number" min="0" th:field="*{quantity}" required
+                                   class="w-full rounded-lg border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"/>
+                        </div>
+                        <div class="w-36">
+                            <label for="unit" class="block text-gray-700 font-medium mb-1">Unit</label>
+                            <select id="unit" th:field="*{unit}" required
+                                    class="w-full rounded-lg border border-gray-200 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100">
+                                <option value="pieces">Pieces</option>
+                                <option value="kilograms">Kilograms</option>
+                                <option value="grams">Grams</option>
+                                <option value="liters">Liters</option>
+                                <option value="meters">Meters</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Minimum Stock -->
+                    <div>
+                        <label for="minStock" class="block text-gray-700 font-medium mb-1">Minimum Stock Quantity</label>
+                        <input id="minStock" type="number" min="0" th:field="*{minStock}" required
+                               class="w-full rounded-lg border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"/>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label for="description" class="block text-gray-700 font-medium mb-1">Description</label>
+                        <textarea id="description" rows="3" th:field="*{description}"
+                                  class="w-full rounded-lg border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"></textarea>
+                    </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="mt-6 flex justify-end gap-4">
+                    <button type="button" onclick="document.getElementById('addItemModal').classList.add('hidden')"
+                            class="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold shadow">
+                        Add Item
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

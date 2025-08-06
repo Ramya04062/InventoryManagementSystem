@@ -1,0 +1,6 @@
+package org.example.Repository;
+
+import org.example.Entity.Location;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface LocationRepository extends JpaRepository<Location, Long> { }

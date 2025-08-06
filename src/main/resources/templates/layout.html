@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8"/>
+    <title layout:fragment="title">InventoryPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+
+<!-- Header -->
+<header class="w-full flex items-center justify-between bg-blue-400 text-white h-16 px-6 shadow">
+    <div class="flex items-center gap-3">
+        <span class="text-2xl">📦</span>
+        <span class="text-xl font-bold tracking-wider">InventoryManagementSystem</span>
+    </div>
+    <div class="flex items-center gap-4">
+        <span class="w-10 h-10 bg-blue-300 text-black-600 rounded-full flex items-center justify-center font-bold">AD</span>
+    </div>
+</header>
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-lg border-r">
+        <div class="flex items-center justify-center h-16 border-b">
+            <h1 class="text-xl font-bold text-black-600"></h1>
+        </div>
+        <nav class="p-4 space-y-2">
+            <a th:href="@{/admin/dashboard}"
+               th:classappend="${activePage == 'dashboard'} ? 'bg-blue-100 text-black font-bold pointer-events-none' : 'text-gray-700 hover:bg-blue-300 font-medium transition-colors duration-200'"
+               class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm">
+                <i class="fas fa-tachometer-alt"></i> 📊 Dashboard
+            </a>
+            <a th:href="@{/admin/items}"
+               th:classappend="${activePage == 'items'} ? 'bg-blue-100 text-black font-bold pointer-events-none' : 'text-gray-700 hover:bg-blue-300 font-medium transition-colors duration-200'"
+               class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm">
+                <i class="fas fa-box-open"></i> 📦 Items
+            </a>
+            <a th:href="@{/admin/categories}"
+               th:classappend="${activePage == 'categories'} ? 'bg-blue-100 text-black font-bold pointer-events-none' : 'text-gray-700 hover:bg-blue-300 font-medium transition-colors duration-200'"
+               class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm">
+                <i class="fas fa-tags"></i> 📃 Categories
+            </a>
+            <a th:href="@{/admin/transactions}"
+               th:classappend="${activePage == 'transactions'} ? 'bg-blue-100 text-black font-bold pointer-events-none' : 'text-gray-700 hover:bg-blue-300 font-medium transition-colors duration-200'"
+               class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm">
+                <i class="fas fa-exchange-alt"></i> 💸 Transactions
+            </a>
+            <a th:href="@{/admin/movements}"
+               th:classappend="${activePage == 'movements'} ? 'bg-blue-100 text-black font-bold pointer-events-none' : 'text-gray-700 hover:bg-blue-300 font-medium transition-colors duration-200'"
+               class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm">
+                <i class="fas fa-chart-line"></i> 🚛 Movements
+            </a>
+            <a th:href="@{/admin/suppliers}"
+               th:classappend="${activePage == 'suppliers'} ? 'bg-blue-100 text-black font-bold pointer-events-none' : 'text-gray-700 hover:bg-blue-300 font-medium transition-colors duration-200'"
+               class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm">
+                <i class="fas fa-truck"></i> 🧔 Suppliers
+            </a>
+            <a th:href="@{/admin/locations}"
+               th:classappend="${activePage == 'locations'} ? 'bg-blue-100 text-black font-bold pointer-events-none' : 'text-gray-700 hover:bg-blue-300 font-medium transition-colors duration-200'"
+               class="flex items-center gap-3 px-4 py-2 rounded-lg text-sm">
+                <i class="fas fa-map-marker-alt"></i> 📌 Locations
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-gray-50 p-6" layout:fragment="content">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Dashboard</h2>
+            <div class="w-10 h-10 bg-blue-200 text-black-800 rounded-full flex items-center justify-center font-bold">AD</div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white shadow rounded-xl p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="text-sm text-gray-600 font-semibold">Total Items</h4>
+                    <span class="text-xl">📦</span>
+                </div>
+                <div class="text-2xl font-bold text-gray-800">--</div>
+            </div>
+            <div class="bg-white shadow rounded-xl p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="text-sm text-gray-600 font-semibold">Low Stock Alerts</h4>
+                    <span class="text-xl">⚠</span>
+                </div>
+                <div class="text-2xl font-bold text-gray-800">--</div>
+            </div>
+            <div class="bg-white shadow rounded-xl p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="text-sm text-gray-600 font-semibold">Categories</h4>
+                    <span class="text-xl">🏷</span>
+                </div>
+                <div class="text-2xl font-bold text-gray-800">--</div>
+            </div>
+            <div class="bg-white shadow rounded-xl p-4">
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="text-sm text-gray-600 font-semibold">Inventory Value</h4>
+                    <span class="text-xl">💲</span>
+                </div>
+                <div class="text-2xl font-bold text-gray-800">--</div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl shadow p-4 h-72">
+                <h3 class="font-semibold mb-2">Monthly Stock Movement</h3>
+                <div class="h-full flex items-center justify-center text-gray-400">[Chart Placeholder]</div>
+            </div>
+            <div class="bg-white rounded-xl shadow p-4 h-72">
+                <h3 class="font-semibold mb-2">Inventory by Category</h3>
+                <div class="h-full flex items-center justify-center text-gray-400">[Pie Chart Placeholder]</div>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
